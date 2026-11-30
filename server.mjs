@@ -126,6 +126,10 @@ bookings.push(booking);
 res.status(201).json(booking);
  });
 
-app.listen(3001, '127.0.0.1', () => { 
-    log('Навчальний API: http://127.0.0.1:3001/api/services');
- });
+app.use(express.static('dist'));
+
+const PORT = process.env.PORT || 3001;
+
+app.listen(PORT, '0.0.0.0', () => {
+  log('Server running on port ' + PORT);
+});
